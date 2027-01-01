@@ -1,5 +1,5 @@
 /* Thai Trace service worker: network-first for the page and manifest, cache fallback offline. */
-const VERSION = 'v0.1.0';
+const VERSION = 'v0.2.0';
 const CACHE = 'thai-trace-' + VERSION;
 const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
