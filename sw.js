@@ -1,11 +1,11 @@
 /* Thai Trace service worker: network-first for the page and manifest, cache fallback offline. */
-const VERSION = 'v0.2.0';
+const VERSION = 'v0.2.1';
 const CACHE = 'thai-trace-' + VERSION;
-const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './assets/fonts/Niramit-Regular.woff2', './assets/fonts/OFL.txt'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting())
+    caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
   );
 });
 
